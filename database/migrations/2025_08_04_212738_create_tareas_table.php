@@ -15,6 +15,12 @@ class CreateTareasTable extends Migration
     {
         Schema::create('tareas', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('proyecto_id')->constrained('proyectos')->onDelete('cascade');
+            $table->string("title")->nullable();
+            $table->text("description")->nullable();
+            $table->enum("status", ["pending", "in_progress", "done"])->default("pending");
+            $table->enum("priority", ["low", "medium", "high"])->default("low");
+            $table->timestamp("due_date")->nullable();
             $table->timestamps();
         });
     }

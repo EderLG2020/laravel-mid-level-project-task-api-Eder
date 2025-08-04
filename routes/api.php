@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\ProyectoController;
+use App\Http\Controllers\TareaController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -17,3 +19,13 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
+
+Route::post('/projects', [ProyectoController::class, 'store']);
+Route::get('/projects', [ProyectoController::class, 'index']);
+Route::delete('/projects/{id}', [ProyectoController::class, 'destroy']);
+Route::put('/projects/{id}', [ProyectoController::class, 'update']);
+Route::get('/projects/{id}', [ProyectoController::class, 'show']);
+
+Route::get("/tasks/{status}/{priority}/{due_date}/{idProyecto}", [TareaController::class, "index"]);
+Route::post("/tasks", [TareaController::class, "store"]);
+Route::put("/tasks/{id}", [TareaController::class, "update"]);

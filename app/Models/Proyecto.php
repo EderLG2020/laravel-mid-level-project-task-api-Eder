@@ -8,4 +8,15 @@ use Illuminate\Database\Eloquent\Model;
 class Proyecto extends Model
 {
     use HasFactory;
+    protected $fillable = [
+        'name',
+        'description',
+        'status',
+    ];
+
+    public function tareas()
+    {
+        // Muchas tareas
+        return $this->hasMany(Tarea::class);
+    }
 }
